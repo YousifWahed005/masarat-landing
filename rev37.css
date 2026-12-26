@@ -1,0 +1,40 @@
+body .hero h1{font-size:clamp(34px,4.25vw,66px);letter-spacing:-.035em}
+body .hero p{max-width:830px}
+#solutions>p{max-width:790px;margin-bottom:40px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d6e5e9;border:1px solid #d6e5e9;margin:26px 0}
+.steps li{background:white;padding:25px 20px;border-top:3px solid var(--t)}
+.steps li>div{display:flex;align-items:center;justify-content:space-between}
+.steps b{font:18px monospace;color:#457784}
+.steps svg{width:31px;height:31px;stroke-width:1.6;stroke-linecap:round}
+.steps h4{font-size:18px;margin:20px 0 0}
+.steps p,.road p{font-size:15px;margin:7px 0}
+.road{padding:32px;background:#f3f8fa}
+.road h3{margin-bottom:6px}
+.road>div{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid #cddfe7;margin-top:24px;padding-top:24px}
+.road strong,.cards strong{color:var(--t)}
+.cards h3{margin:0 0 8px}
+.cards strong{font-size:14px}
+.cards p{font-weight:400}
+.cards mark{background:#fff1d6;color:#78500b}
+#contact{grid-template-columns: .72fr 1.28fr;gap:5%;align-items:start}
+#contact form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+#contact form label{min-width:0}
+#contact .wide{grid-column:1/-1}
+#contact textarea{display:block;width:100%;margin:7px 0 18px;padding:12px;border:1px solid #bfd0da;border-radius:8px;resize:vertical;font:inherit}
+#contact textarea:focus{outline:2px solid var(--t)}
+#contact i{color:#bc3943;font-style:normal}
+#contact select{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#contact select::picker(select){max-height:280px;max-width:90vw}
+#contact .hint,output{font-size:14px}
+#contact output{color:var(--t);margin-top:12px}
+#contact output.error{color:#9b2d22}
+.questions{max-width:920px;margin:auto;min-height:75vh}
+.questions h1{font-size:clamp(30px,4vw,54px);margin-bottom:36px}
+.questions summary{position:relative;padding-inline-end:32px}
+.questions summary:after{position:absolute;inset-inline-end:0;top:0}
+.questions .actions{margin-top:36px}
+@media(max-width:1120px){.steps{grid-template-columns:1fr 1fr}header nav{gap:12px;margin:0}header nav a{font-size:14px}header .btn{font-size:14px;padding:11px}header .logo{width:105px}}
+@media(max-width:960px){#contact{grid-template-columns:1fr;gap:22px}header{gap:9px}header nav a{font-size:13px}}
+@media(max-width:820px){.road>div{grid-template-columns:1fr;gap:14px}body .hero h1,html[lang=en] body .hero h1{font-size:clamp(21px,6.25vw,42px);line-height:1.55}.hero .actions{gap:8px}body .hero .actions a{padding:12px 9px;font-size:13px}header nav{right:0}header .logo{width:clamp(75px,22vw,105px)}}
+@media(max-width:580px){.steps,#contact form{grid-template-columns:1fr}.road{padding:20px}.steps li{padding:20px}.steps h4{margin-top:10px}header .btn{font-size:12px;padding:7px}header{gap:6px}#contact button{width:100%}}
+#contact [hidden]{display:none!important}#contact button{grid-column:1/-1}#contact input[name=phone]{text-align:start}

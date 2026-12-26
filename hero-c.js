@@ -20,11 +20,14 @@ function resize(){
  columns=Array.from({length:Math.ceil(innerWidth/34)},(_,i)=>({x:i*34+10,y:Math.random()*(innerHeight+400),v:17+Math.random()*31,n:9+Math.random()*12,seed:Math.random()*100|0}));
  draw(0)
 }
+let hoverX=-500,hoverTime=0;
+document.querySelector('.hero')?.addEventListener('pointermove',e=>{hoverX=e.clientX;hoverTime=performance.now()});
 function draw(dt){
  ctx.clearRect(0,0,innerWidth,innerHeight);ctx.imageSmoothingEnabled=false;
  for(const p of columns){
- p.y+=dt*p.v;if(p.y>innerHeight+p.n*21)p.y=-5;
- const strength=Math.min(1,.075+Math.pow(Math.abs(p.x/innerWidth-.5)*2,3)*1.8);
+ const near=Math.max(0,1-Math.abs(p.x-hoverX)/100)*Math.max(0,1-(performance.now()-hoverTime)/800);
+ p.y+=dt*p.v*(1+near*1.8);if(p.y>innerHeight+p.n*21)p.y=-5;
+ const strength=Math.min(1,near*.32+.075+Math.pow(Math.abs(p.x/innerWidth-.5)*2,3)*1.8);
  for(let j=0;j<p.n;j++){
  ctx.globalAlpha=(innerWidth<821 && p.x>innerWidth*.06 && p.x<innerWidth*.94 ? .11 : strength)*(1-j/p.n)*(j===0?.50:.25);
  const y=Math.round(p.y-j*21);
