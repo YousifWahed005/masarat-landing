@@ -18,7 +18,7 @@ function show(item){
 }
 function filter(){
  const words=clean(input.value.trim()).split(/\s+/);
- items.forEach(item=>item.hidden=!(topic==='0'||topic===item.dataset.tag)||!words.every(w=>clean(item.textContent+(item.id==='q2'?' INDUSTRA Medica Network ميديكا إندسترا':'')).includes(w)));
+ items.forEach(item=>item.hidden=!(topic==='0'||topic===item.dataset.tag)||!words.every(w=>clean(item.textContent).includes(w)));
  const first=items.find(row=>!row.hidden);
  empty.hidden=!!first;
  show(first||null);
