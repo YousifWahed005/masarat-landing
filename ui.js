@@ -34,6 +34,7 @@ document.querySelectorAll('.player').forEach(f=>{
   seek.disabled=!Number.isFinite(v.duration);
   if(!seek.disabled)seek.max=v.duration;
   seek.value=v.currentTime;
+  seek.style.setProperty('--progress',(v.duration?100*v.currentTime/v.duration:0)+'%');
   time.textContent=clock(v.currentTime)+' / '+(seek.disabled?'–:––':clock(v.duration))
  }
  seek.oninput=()=>{v.currentTime=Number(seek.value)};
