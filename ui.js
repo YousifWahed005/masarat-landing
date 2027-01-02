@@ -23,7 +23,24 @@ document.querySelectorAll('.player').forEach(f=>{
  const play=button(toggleVideo),seek=document.createElement('input'),time=document.createElement('span');
  seek.type='range';seek.step='.1';seek.value=0;seek.disabled=true;seek.setAttribute('aria-label',tr('موضع التشغيل','Seek'));
  tools.append(seek,time);
- const sound=button(()=>v.muted=!v.muted);
+ let lastVolume=v.volume||1;
+ const sound=button(()=>{
+  if(v.muted||!v.volume){
+   if(!v.volume)v.volume=lastVolume;
+   v.muted=false
+  }else v.muted=true;
+  state()
+ });
+ const volume=document.createElement('input');
+ volume.type='range';volume.className='volume';volume.min='0';volume.max='100';volume.step='1';
+ volume.setAttribute('aria-label',tr('مستوى الصوت','Volume'));
+ volume.oninput=()=>{
+  const level=Number(volume.value)/100;
+  if(level>0){v.volume=level;lastVolume=v.volume||lastVolume}
+  v.muted=level===0;
+  state()
+ };
+ tools.append(volume);
  const full=button(async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(deck.requestFullscreen)await deck.requestFullscreen();else v.webkitEnterFullscreen?.()}catch{v.webkitEnterFullscreen?.()}});
  full.hidden=!document.fullscreenEnabled&&!v.webkitEnterFullscreen;
  icon(full,'full',tr('تبديل ملء الشاشة','Toggle fullscreen'));
@@ -41,7 +58,14 @@ document.querySelectorAll('.player').forEach(f=>{
  v.ontimeupdate=v.ondurationchange=update;update();
  function state(){
   icon(play,v.paused?'play':'pause',v.paused?tr('تشغيل','Play'):tr('إيقاف مؤقت','Pause'));
-  icon(sound,v.muted?'mute':'sound',v.muted?tr('تشغيل الصوت','Unmute'):tr('كتم الصوت','Mute'))
+  const silent=v.muted||!v.volume;
+  if(!silent)lastVolume=v.volume;
+  const percent=(silent?0:Math.round(v.volume*100))+'%';
+  volume.value=parseInt(percent,10);
+  volume.style.setProperty('--progress',percent);
+  volume.setAttribute('aria-valuetext',percent);
+  volume.title=tr('مستوى الصوت','Volume')+' '+percent;
+  icon(sound,silent?'mute':'sound',silent?tr('تشغيل الصوت','Unmute'):tr('كتم الصوت','Mute'))
  }
  function dock(on){deck.classList.toggle('mini',on)}
  function scrollCheck(){

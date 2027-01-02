@@ -175,3 +175,12 @@ h2.hand,html[lang=en] h2.hand{font-size:clamp(26px,3.6vw,46px)}
 
 body:has(#matrix){isolation:isolate}
 #matrix{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+
+.tools input.volume{flex:0 0 clamp(54px,8vw,94px);margin-inline-end:4px}
+.deck.mini .tools input.volume{flex-basis:56px}
+@media(max-width:420px),(max-height:460px){
+ .deck .tools{gap:2px;padding-inline:3px}
+ .deck .tools button{width:30px}
+ .deck .tools span{font-size:11px}
+ .deck .tools input.volume{flex-basis:48px;margin:0}
+}
