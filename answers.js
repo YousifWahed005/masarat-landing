@@ -2,9 +2,25 @@
 const input=document.querySelector('.find input'),chips=[...document.querySelectorAll('.chips button')],items=[...document.querySelectorAll('.qa')],empty=document.querySelector('#empty'),browse=document.querySelector('.browse'),mobile=matchMedia('(max-width:820px)');
 let topic='0',active=null;
 const clean=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0640\u064b-\u065f]/g,'').replace(/ى/g,'ي').replace(/ة/g,'ه');
-function size(){
- const panel=active?.querySelector('.reply');
- browse.style.setProperty('--height',panel&&!mobile.matches?panel.offsetHeight+'px':'0px')
+const animations=new WeakMap();
+function toggleReply(panel,open){
+ const previous=animations.get(panel);
+ if(!previous && panel.hidden===!open)return;
+ const from=panel.hidden?0:panel.getBoundingClientRect().height;
+ previous?.cancel();
+ panel.hidden=false;
+ panel.inert=!open;
+ const to=open?panel.offsetHeight:0;
+ if(!panel.animate||matchMedia('(prefers-reduced-motion:reduce)').matches||from===to){
+  panel.hidden=!open;animations.delete(panel);return
+ }
+ panel.style.overflow='hidden';
+ const animation=panel.animate([{height:from+'px',opacity:open?0:1},{height:to+'px',opacity:open?1:0}],{duration:320,easing:'cubic-bezier(.22,.7,.25,1)'});
+ animations.set(panel,animation);
+ animation.onfinish=()=>{
+  if(animations.get(panel)!==animation)return;
+  panel.hidden=!open;panel.style.overflow='';animations.delete(panel)
+ };
 }
 function show(item){
  active=item;
@@ -12,9 +28,9 @@ function show(item){
   const open=row===active;
   row.querySelector('button').setAttribute('aria-expanded',open);
   row.querySelector('b').textContent=open?'−':'+';
-  row.querySelector('.reply').hidden=!open;
+  toggleReply(row.querySelector('.reply'),open);
  });
- size()
+
 }
 function filter(){
  const words=clean(input.value.trim()).split(/\s+/);
@@ -31,7 +47,7 @@ chips.forEach(chip=>chip.onclick=()=>{
 input.oninput=filter;
 empty.querySelector('button').onclick=()=>{input.value='';chips[0].click();input.focus()};
 document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener('click',()=>{if(!form.elements.message.value)form.elements.message.value=input.value.trim()}));
-window.addEventListener('resize',size);
-document.fonts.ready.then(size);
+
+
 filter();
 })();

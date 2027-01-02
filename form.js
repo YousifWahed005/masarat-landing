@@ -42,9 +42,14 @@ if(form){
    if(location.protocol==='file:')throw Error();
    const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
    if(!r.ok||!(await r.json()).ok)throw Error();
-   form.reset();sync();out.textContent=tr('شكرًا لك، تم إرسال رسالتك إلى مسارات.','Thank you. Your message was sent to Masarat.')
+   const selection=[kind.value,sector.value];
+   form.reset();kind.value=selection[0];sector.value=selection[1];sync();out.textContent=tr('شكرًا لك، تم إرسال رسالتك إلى مسارات.','Thank you. Your message was sent to Masarat.')
   }catch{
    out.classList.add('error');out.textContent=tr('تعذّر الإرسال. بياناتك ما زالت هنا. أعد المحاولة أو راسلنا على info@masaratnet.com','Unable to send. Your entries are still here. Try again or email info@masaratnet.com.')
+     const link=document.createElement('a');
+   link.href='mailto:info@masaratnet.com?subject='+encodeURIComponent(document.title+' - '+data.kind)+'&body='+encodeURIComponent([data.message,data.person,data.company,data.job,data.email,'+'+callingCodes[data.country]+' '+data.phone,data.sector,data.other].filter(Boolean).join('\n'));
+   link.textContent=tr('فتح تطبيق البريد بالبيانات','Open email app with my details');
+   out.append(document.createElement('br'),link)
   }finally{btn.disabled=false}
  };
 }

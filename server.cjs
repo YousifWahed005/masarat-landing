@@ -2,7 +2,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const contact=require('./api/contact.js');
 const pages=['platforms','solutions','about','partners','contact'].flatMap(p=>[p+'.html',p+'-en.html']);
 const files=new Set(['index.html','en.html','faq.html','faq-en.html',...pages,'site.css','ui.js','form.js','answers.js','dial.js']);
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.mp4':'video/mp4','.woff2':'font/woff2'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.mp4':'video/mp4','.ttf':'font/ttf','.woff2':'font/woff2'};
 http.createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
@@ -15,7 +15,7 @@ http.createServer(async(req,res)=>{
    return await contact(req,res);
   }
   const file=url.pathname.slice(1)||'index.html';
-  if(!files.has(file)&&!/^assets\/((video|shots|fonts)\/)?[a-zA-Z0-9_-]+\.(png|webp|jpg|mp4|woff2)$/.test(file))return res.writeHead(404).end();
+  if(!files.has(file)&&!/^assets\/((video|shots|fonts)\/)?[a-zA-Z0-9_-]+\.(png|webp|jpg|mp4|woff2|ttf)$/.test(file))return res.writeHead(404).end();
   const data=await fs.promises.readFile(path.join(__dirname,file));
   const head={'Content-Type':mime[path.extname(file)],'Accept-Ranges':'bytes'};
   const m=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range||'');
