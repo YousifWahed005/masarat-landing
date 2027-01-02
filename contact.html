@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تواصل معنا | مسارات</title>
+<meta name="description" content="تربط منصات مسارات الرقمية المؤسسات بالموردين وتساعدها على إدارة سلاسل الإمداد.">
+<link rel="icon" href="assets/logo-v.png"><link rel="stylesheet" href="site.css">
+</head>
+<body class="p-contact">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header><a class="brand" href="index.html"><img src="assets/logo.png" alt="مسارات" width="1008" height="326"></a>
+<nav aria-label="الرئيسية"><a href="platforms.html">خدماتنا</a><a href="solutions.html">ما نقدمه</a><a href="about.html">عن مسارات</a><a href="partners.html">شركاؤنا</a><a href="faq.html">الأسئلة الشائعة</a></nav>
+<a class="lang" lang="en" hreflang="en" href="contact-en.html">EN</a>
+<a class="btn sm" href="contact.html?type=quote">اطلب عرضًا</a>
+<button id="menu" type="button" aria-label="القائمة" aria-expanded="false"><svg
+  class="ic " aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button></header>
+<main id="main"><section id="contact" class="contact"><div><small>تواصل معنا</small><h1 class="hand" id="purpose">اطلب عرضًا</h1><p class="lead">أخبرنا عن شركتك وما تحتاجه ليتواصل معك فريق مسارات.</p><a class="mail" href="mailto:info@masaratnet.com"><svg
+  class="ic " aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg>
+ info@masaratnet.com</a><p class="hint">الحقول المميزة بنجمة مطلوبة <i>*</i></p></div><form action="/api/contact" method="post">
+<label>نوع الطلب <i>*</i><select required name="kind"><option value="quote">طلب عرض</option><option value="supplier">تسجيل مورد</option><option value="feedback">رأيك يهمنا</option></select></label>
+<label>القطاع <i>*</i><select required name="sector"><option value="">حدّد القطاع</option><option value="medical">القطاع الطبي</option><option value="industrial">القطاع الصناعي</option><option value="marine">القطاع البحري</option><option value="agriculture">القطاع الزراعي</option><option value="other">قطاع آخر</option></select></label>
+<label hidden class="wide">اسم القطاع <i>*</i><input name="other" disabled maxlength="100"></label>
+<label>الاسم الكامل <i>*</i><input name="person" required autocomplete="name" maxlength="100"></label>
+<label>المسمّى الوظيفي<input name="job" autocomplete="organization-title" maxlength="100"></label>
+<label>اسم الشركة <i>*</i><input name="company" required autocomplete="organization" maxlength="150"></label>
+<label>البريد الإلكتروني <i>*</i><input name="email" required type="email" autocomplete="email" maxlength="254"></label>
+<label>الدولة ومفتاح الاتصال <i>*</i><select name="country" required><option value="">اختر الدولة</option></select></label>
+<label>رقم الهاتف <i>*</i><input name="phone" type="tel" dir="ltr" required autocomplete="tel-national" maxlength="22" inputmode="tel"></label>
+<label class="wide">رسالتك <i hidden>*</i><textarea name="message" rows="4" maxlength="2000"></textarea></label>
+<input hidden name="website" tabindex="-1" autocomplete="off">
+<button class="btn">أرسل طلبك　↗</button><output class="wide" role="status"></output></form></section></main>
+<footer><div class="foot">
+<div><img src="assets/logo.png" alt="مسارات" width="1008" height="326"><p>التحول الرقمي لسلاسل الإمداد</p></div>
+<div><strong>مسارات</strong><a href="about.html">عن الشركة</a><a href="solutions.html">ما نقدمه</a><a href="platforms.html">خدماتنا</a></div>
+<div><strong>القطاعات</strong><a href="https://medicanetwork.net">منصة ميديكا</a><a href="https://industrial-landing-front.vercel.app/">منصة إندسترا</a><a href="platforms.html#marine">القطاع البحري</a><a href="platforms.html#agriculture">القطاع الزراعي</a></div>
+<div><strong>تواصل معنا</strong><a href="faq.html">الأسئلة الشائعة</a><a href="mailto:info@masaratnet.com" dir="ltr">info@masaratnet.com</a><a href="contact.html?type=supplier">انضم كمورّد</a><a href="contact.html?type=quote">اطلب عرضًا</a></div></div>
+<div class="legal"><span>© ٢٠٢٦ مسارات. جميع الحقوق محفوظة.</span><a href="#main">العودة للأعلى ↑</a></div></footer>
+<script src="ui.js"></script><script src="dial.js"></script><script src="form.js"></script>
+</body></html>

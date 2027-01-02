@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us | Masarat</title>
+<meta name="description" content="Masarat connects organizations with suppliers through industry-specific platforms.">
+<link rel="icon" href="assets/logo-v.png"><link rel="stylesheet" href="site.css">
+</head>
+<body class="p-contact">
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="en.html"><img src="assets/logo.png" alt="Masarat" width="1008" height="326"></a>
+<nav aria-label="Main"><a href="platforms-en.html">Services</a><a href="solutions-en.html">What we do</a><a href="about-en.html">About Masarat</a><a href="partners-en.html">Partners</a><a href="faq-en.html">FAQ</a></nav>
+<a class="lang" lang="ar" hreflang="ar" href="contact.html">العربية</a>
+<a class="btn sm" href="contact-en.html?type=quote">Request a quote</a>
+<button id="menu" type="button" aria-label="Menu" aria-expanded="false"><svg
+  class="ic " aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</button></header>
+<main id="main"><section id="contact" class="contact"><div><small>Contact us</small><h1 class="hand" id="purpose">Request a quote</h1><p class="lead">Tell us about your company and what you need so our team can get in touch.</p><a class="mail" href="mailto:info@masaratnet.com"><svg
+  class="ic " aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg>
+ info@masaratnet.com</a><p class="hint">Fields marked with an asterisk are required <i>*</i></p></div><form action="/api/contact" method="post">
+<label>Request type <i>*</i><select required name="kind"><option value="quote">Request a quote</option><option value="supplier">Supplier registration</option><option value="feedback">Feedback</option></select></label>
+<label>Industry <i>*</i><select required name="sector"><option value="">Choose your industry</option><option value="medical">Healthcare</option><option value="industrial">Industrial</option><option value="marine">Maritime</option><option value="agriculture">Agriculture</option><option value="other">Other</option></select></label>
+<label hidden class="wide">Industry name <i>*</i><input name="other" disabled maxlength="100"></label>
+<label>Full name <i>*</i><input name="person" required autocomplete="name" maxlength="100"></label>
+<label>Job title<input name="job" autocomplete="organization-title" maxlength="100"></label>
+<label>Company name <i>*</i><input name="company" required autocomplete="organization" maxlength="150"></label>
+<label>Email <i>*</i><input name="email" required type="email" autocomplete="email" maxlength="254"></label>
+<label>Country and calling code <i>*</i><select name="country" required><option value="">Choose country</option></select></label>
+<label>Phone number <i>*</i><input name="phone" type="tel" dir="ltr" required autocomplete="tel-national" maxlength="22" inputmode="tel"></label>
+<label class="wide">Message <i hidden>*</i><textarea name="message" rows="4" maxlength="2000"></textarea></label>
+<input hidden name="website" tabindex="-1" autocomplete="off">
+<button class="btn">Send request　↗</button><output class="wide" role="status"></output></form></section></main>
+<footer><div class="foot">
+<div><img src="assets/logo.png" alt="Masarat" width="1008" height="326"><p>Digital Transformation for Supply Chain</p></div>
+<div><strong>Masarat</strong><a href="about-en.html">About us</a><a href="solutions-en.html">What we do</a><a href="platforms-en.html">Services</a></div>
+<div><strong>Industries</strong><a href="https://medicanetwork.net">Medica Network</a><a href="https://industrial-landing-front.vercel.app/">INDUSTRA</a><a href="platforms-en.html#marine">Maritime</a><a href="platforms-en.html#agriculture">Agriculture</a></div>
+<div><strong>Contact us</strong><a href="faq-en.html">FAQ</a><a href="mailto:info@masaratnet.com" dir="ltr">info@masaratnet.com</a><a href="contact-en.html?type=supplier">Join as a supplier</a><a href="contact-en.html?type=quote">Request a quote</a></div></div>
+<div class="legal"><span>© 2026 Masarat. All rights reserved.</span><a href="#main">Back to top ↑</a></div></footer>
+<script src="ui.js"></script><script src="dial.js"></script><script src="form.js"></script>
+</body></html>
